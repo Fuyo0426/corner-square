@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咫尺角落 Corner Square — 台南中西區餐酒館</title>
+  <meta name="description" content="台南中西區武德街的隱密角落。早午餐、餐酒館、Fine Casual。台南市中西區武德街22號。" />
+  <meta property="og:title" content="咫尺角落 Corner Square" />
+  <meta property="og:description" content="台南中西區最溫柔的角落，早晨到深夜都歡迎你。" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Inter Variable + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            corner: {
+              950: '#0c0b09',
+              900: '#141210',
+              850: '#1a1714',
+              800: '#221f1b',
+              700: '#2e2a25',
+              600: '#3d3830',
+            },
+            sand: {
+              100: '#f5f0e8',
+              200: '#e8dfd0',
+              300: '#d4c8b3',
+              400: '#b8a88a',
+              500: '#9a8868',
+            },
+            warm: {
+              400: '#c8956c',
+              500: '#b07d54',
+              600: '#8f6340',
+            },
+            dusk: {
+              400: '#9b8ea8',
+              500: '#7a6d88',
+              600: '#5f5470',
+            },
+            mist: {
+              50: '#faf8f5',
+              100: '#f2ede5',
+            },
+          },
+          animation: {
+            'cursor-blink': 'cursor-blink 1.2s step-end infinite',
+            'float-slow': 'float-slow 6s ease-in-out infinite',
+          },
+          keyframes: {
+            'cursor-blink': {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            },
+            'float-slow': {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #0c0b09;
+      color: #e8dfd0;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Custom cursor */
+    #cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #c8956c;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: normal;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(200, 149, 108, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    }
+
+    body.cursor-hover #cursor {
+      width: 6px;
+      height: 6px;
+      background: #f5f0e8;
+    }
+    body.cursor-hover #cursor-ring {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(245, 240, 232, 0.4);
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    /* Eyebrow text */
+    .eyebrow {
+      font-family: 'ui-monospace', 'SFMono-Regular', monospace;
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9a8868;
+      font-weight: 500;
+    }
+
+    /* Pill button */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-pill-primary {
+      background: #c8956c;
+      color: #0c0b09;
+    }
+    .btn-pill-primary:hover {
+      background: #d4a77e;
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-ghost {
+      background: transparent;
+      color: #e8dfd0;
+      ring: 1px solid rgba(232, 223, 208, 0.3);
+      box-shadow: inset 0 0 0 1px rgba(232, 223, 208, 0.2);
+    }
+    .btn-pill-ghost:hover {
+      box-shadow: inset 0 0 0 1px rgba(232, 223, 208, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, padding 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(12, 11, 9, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(232, 223, 208, 0.06);
+    }
+
+    /* Section base */
+    section {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Split hero layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100dvh;
+    }
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card */
+    .dark-card {
+      background: #141210;
+      border: 1px solid rgba(232, 223, 208, 0.07);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .dark-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(200, 149, 108, 0.05), transparent 60%);
+      pointer-events: none;
+    }
+    .dark-card:hover {
+      border-color: rgba(200, 149, 108, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Image placeholder */
+    .img-placeholder {
+      background: #1a1714;
+      border: 1px solid rgba(232, 223, 208, 0.07);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3d3830;
+      font-family: monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Review card */
+    .review-card {
+      background: #141210;
+      border: 1px solid rgba(232, 223, 208, 0.06);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    /* Divider */
+    .divider {
+      width: 3rem;
+      height: 1px;
+      background: rgba(200, 149, 108, 0.4);
+    }
+
+    /* Magnetic button wrapper */
+    .magnetic-wrap {
+      display: inline-block;
+    }
+
+    /* Scroll progress */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: #c8956c;
+      z-index: 1000;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Footer */
+    footer {
+      background: #080706;
+      border-top: 1px solid rgba(232, 223, 208, 0.06);
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* Star */
+    .star-icon { color: #c8956c; }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 6, 0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: #e8dfd0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    #mobile-menu a:hover { color: #c8956c; }
+
+    @media (max-width: 640px) {
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div id="progress"></div>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu">
+    <div style="position:absolute;top:1.5rem;right:1.5rem;">
+      <button id="menu-close" style="color:#e8dfd0;background:none;border:none;cursor:none;font-size:1.5rem;" aria-label="關閉選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <a href="#about">品牌故事</a>
+    <a href="#menu">餐點特色</a>
+    <a href="#space">空間</a>
+    <a href="#reviews">評價</a>
+    <a href="#contact">訂位聯絡</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <a href="#" style="text-decoration:none;display:flex;flex-direction:column;gap:0.1rem;">
+      <span style="font-size:1.0625rem;font-weight:600;letter-spacing:0.05em;color:#e8dfd0;">Corner Square</span>
+      <span class="eyebrow" style="font-size:0.55rem;">咫尺角落 · Tainan</span>
+    </a>
+    <div id="nav-links" style="display:flex;gap:2.5rem;align-items:center;">
+      <a href="#about" style="font-size:0.8125rem;color:rgba(232,223,208,0.65);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.65)'">品牌故事</a>
+      <a href="#menu" style="font-size:0.8125rem;color:rgba(232,223,208,0.65);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.65)'">餐點特色</a>
+      <a href="#space" style="font-size:0.8125rem;color:rgba(232,223,208,0.65);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.65)'">空間</a>
+      <a href="#reviews" style="font-size:0.8125rem;color:rgba(232,223,208,0.65);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.65)'">評價</a>
+      <a href="#contact" class="btn-pill btn-pill-primary" style="font-size:0.75rem;padding:0.5rem 1.25rem;">訂位</a>
+    </div>
+    <!-- Mobile hamburger -->
+    <button id="menu-open" style="display:none;background:none;border:none;cursor:none;color:#e8dfd0;" aria-label="開啟選單">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="min-height:100dvh;position:relative;overflow:hidden;">
+    <div class="hero-grid">
+      <!-- Left: Text -->
+      <div style="display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 4rem 4rem;position:relative;z-index:2;">
+        <div id="hero-eyebrow" class="eyebrow" style="margin-bottom:1.25rem;opacity:0;">
+          Brunch &amp; Wine Bar · 台南中西區
+        </div>
+        <h1 id="hero-h1" style="font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1.1;letter-spacing:-0.02em;color:#f5f0e8;margin-bottom:0.25rem;opacity:0;">
+          咫尺<br/>
+          <span style="font-weight:700;color:#c8956c;">角落</span>
+        </h1>
+        <div id="hero-en" style="font-size:clamp(0.875rem,1.5vw,1rem);font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:#9a8868;margin-bottom:2rem;opacity:0;">
+          Corner Square
+        </div>
+        <p id="hero-desc" style="max-width:30ch;font-size:1rem;line-height:1.8;color:rgba(232,223,208,0.7);font-weight:300;margin-bottom:2.5rem;opacity:0;">
+          武德街22號的溫柔角落。<br/>
+          從晨光早午餐到深夜餐酒，<br/>
+          每一刻都值得被好好對待。
+        </p>
+        <div id="hero-cta" style="display:flex;gap:1rem;flex-wrap:wrap;opacity:0;">
+          <a href="#contact" class="btn-pill btn-pill-primary magnetic-wrap">立即訂位</a>
+          <a href="#menu" class="btn-pill btn-pill-ghost magnetic-wrap">探索菜單</a>
+        </div>
+        <!-- Hours badge -->
+        <div id="hero-badge" style="margin-top:3rem;display:flex;align-items:center;gap:0.75rem;opacity:0;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite;flex-shrink:0;"></div>
+          <span style="font-size:0.8125rem;color:rgba(232,223,208,0.6);letter-spacing:0.02em;">今日營業中 · 週一至週日 09:00–22:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div id="hero-right" style="position:relative;overflow:hidden;min-height:60dvh;opacity:0;">
+        <!-- Background atmosphere -->
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1714 0%,#0c0b09 100%);"></div>
+        <!-- Geometric corner accent -->
+        <div style="position:absolute;top:0;right:0;width:60%;height:100%;overflow:hidden;">
+          <div style="position:absolute;top:-10%;right:-10%;width:120%;height:120%;background:radial-gradient(ellipse at 70% 30%,rgba(200,149,108,0.12) 0%,transparent 60%);"></div>
+        </div>
+        <!-- Big typography watermark -->
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <span style="font-size:clamp(8rem,18vw,16rem);font-weight:800;letter-spacing:-0.05em;color:rgba(232,223,208,0.025);line-height:1;user-select:none;white-space:nowrap;">CS</span>
+        </div>
+        <!-- Main visual content -->
+        <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem;gap:1.5rem;">
+          <div class="img-placeholder" style="height:280px;flex-direction:column;gap:0.5rem;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.4)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/><circle cx="22" cy="11" r="2"/></svg>
+            <span>空間實景</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="img-placeholder" style="height:140px;flex-direction:column;gap:0.5rem;">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.4)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+              <span>早午餐</span>
+            </div>
+            <div class="img-placeholder" style="height:140px;flex-direction:column;gap:0.5rem;">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.4)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+              <span>餐酒</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+      <span class="eyebrow" style="font-size:0.5rem;">Scroll</span>
+      <div style="width:1px;height:40px;background:linear-gradient(to bottom,rgba(200,149,108,0.6),transparent);animation:float-slow 2s ease-in-out infinite;"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" style="padding:5rem 2rem;background:#0c0b09;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(232,223,208,0.06);border:1px solid rgba(232,223,208,0.06);border-radius:1.5rem;overflow:hidden;">
+        <div class="stat-item reveal" style="padding:2.5rem 2rem;background:#0c0b09;text-align:center;">
+          <div style="font-size:2.75rem;font-weight:700;color:#c8956c;line-height:1;margin-bottom:0.5rem;" id="stat-1">4.8</div>
+          <div class="eyebrow">Google 評分</div>
+        </div>
+        <div class="stat-item reveal" style="padding:2.5rem 2rem;background:#0c0b09;text-align:center;">
+          <div style="font-size:2.75rem;font-weight:700;color:#c8956c;line-height:1;margin-bottom:0.5rem;">2</div>
+          <div class="eyebrow">供應時段</div>
+        </div>
+        <div class="stat-item reveal" style="padding:2.5rem 2rem;background:#0c0b09;text-align:center;">
+          <div style="font-size:2.75rem;font-weight:700;color:#c8956c;line-height:1;margin-bottom:0.5rem;">100<span style="font-size:1.5rem;">+</span></div>
+          <div class="eyebrow">每月好評</div>
+        </div>
+        <div class="stat-item reveal" style="padding:2.5rem 2rem;background:#0c0b09;text-align:center;">
+          <div style="font-size:2.75rem;font-weight:700;color:#c8956c;line-height:1;margin-bottom:0.5rem;">#22</div>
+          <div class="eyebrow">武德街</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section id="about" style="padding:7rem 2rem;background:#0c0b09;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;">
+      <!-- Left visual -->
+      <div class="reveal" style="position:relative;">
+        <div class="img-placeholder" style="height:480px;flex-direction:column;gap:0.75rem;border-radius:1.5rem;">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.35)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/><circle cx="22" cy="11" r="2"/></svg>
+          <span>品牌空間形象</span>
+        </div>
+        <!-- Accent card overlaid -->
+        <div style="position:absolute;bottom:-2rem;right:-2rem;background:#1a1714;border:1px solid rgba(232,223,208,0.08);border-radius:1rem;padding:1.5rem;max-width:200px;">
+          <div style="font-size:2rem;font-weight:700;color:#c8956c;margin-bottom:0.25rem;">武德街</div>
+          <div style="font-size:0.8125rem;color:rgba(232,223,208,0.5);line-height:1.6;">台南市中西區<br/>武德街22號</div>
+        </div>
+      </div>
+      <!-- Right text -->
+      <div class="reveal">
+        <div class="eyebrow" style="margin-bottom:1rem;">Our Story</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.2;letter-spacing:-0.02em;color:#f5f0e8;margin-bottom:1.5rem;">
+          每個人都值得<br/>有個屬於自己的<span style="color:#c8956c;font-weight:600;">角落</span>
+        </h2>
+        <div class="divider" style="margin-bottom:1.5rem;"></div>
+        <p style="font-size:0.9375rem;line-height:1.9;color:rgba(232,223,208,0.65);font-weight:300;margin-bottom:1.25rem;">
+          藏在台南中西區武德街的小小角落，咫尺角落相信每一個日常都值得被好好記住。從第一杯晨間咖啡到夜裡的最後一杯酒，我們讓這個空間成為你的節點。
+        </p>
+        <p style="font-size:0.9375rem;line-height:1.9;color:rgba(232,223,208,0.65);font-weight:300;margin-bottom:2rem;">
+          「咫尺」——近在咫尺，卻是你需要的那個距離。一個不用預約理由的地方，一個隨時可以回來的地方。
+        </p>
+        <div style="display:flex;gap:2.5rem;">
+          <div>
+            <div style="font-size:0.8125rem;font-weight:500;color:#c8956c;margin-bottom:0.25rem;">早午餐</div>
+            <div style="font-size:0.75rem;color:rgba(232,223,208,0.45);letter-spacing:0.05em;">09:00 – 15:00</div>
+          </div>
+          <div style="width:1px;background:rgba(232,223,208,0.08);"></div>
+          <div>
+            <div style="font-size:0.8125rem;font-weight:500;color:#c8956c;margin-bottom:0.25rem;">餐酒館</div>
+            <div style="font-size:0.75rem;color:rgba(232,223,208,0.45);letter-spacing:0.05em;">17:00 – 22:00</div>
+          </div>
+          <div style="width:1px;background:rgba(232,223,208,0.08);"></div>
+          <div>
+            <div style="font-size:0.8125rem;font-weight:500;color:#c8956c;margin-bottom:0.25rem;">全年</div>
+            <div style="font-size:0.75rem;color:rgba(232,223,208,0.45);letter-spacing:0.05em;">週一至週日</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU FEATURES -->
+  <section id="menu" style="padding:7rem 2rem;background:#080706;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="reveal" style="margin-bottom:4rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Menu Highlights</div>
+          <h2 style="font-size:clamp(2rem,3.5vw,2.75rem);font-weight:300;color:#f5f0e8;letter-spacing:-0.02em;line-height:1.2;">
+            每一道都是<br/><span style="color:#c8956c;font-weight:600;">精心選題</span>
+          </h2>
+        </div>
+        <a href="#contact" class="btn-pill btn-pill-ghost" style="font-size:0.8125rem;">完整菜單洽詢</a>
+      </div>
+
+      <!-- 2 column feature cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+        <!-- Brunch card -->
+        <div class="dark-card reveal">
+          <div class="eyebrow" style="margin-bottom:1rem;">Brunch · 早午餐</div>
+          <div class="img-placeholder" style="height:220px;margin-bottom:1.5rem;border-radius:0.75rem;">
+            <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.4)" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16h12M16 10v12"/></svg>
+              <span>早午餐照片</span>
+            </div>
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:600;color:#f5f0e8;margin-bottom:0.5rem;">手作早午餐</h3>
+          <p style="font-size:0.875rem;line-height:1.8;color:rgba(232,223,208,0.55);font-weight:300;">
+            選用在地食材，從貝果、Toast 到班尼迪克蛋，每一道都是廚師的用心詮釋。搭配現磨手沖，開啟最美好的一天。
+          </p>
+          <div style="margin-top:1.25rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(200,149,108,0.12);color:#c8956c;font-size:0.6875rem;letter-spacing:0.05em;">班尼迪克蛋</span>
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(200,149,108,0.12);color:#c8956c;font-size:0.6875rem;letter-spacing:0.05em;">手沖咖啡</span>
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(200,149,108,0.12);color:#c8956c;font-size:0.6875rem;letter-spacing:0.05em;">貝果三明治</span>
+          </div>
+        </div>
+
+        <!-- Wine bar card -->
+        <div class="dark-card reveal">
+          <div class="eyebrow" style="margin-bottom:1rem;">Wine Bar · 餐酒館</div>
+          <div class="img-placeholder" style="height:220px;margin-bottom:1.5rem;border-radius:0.75rem;">
+            <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="rgba(155,142,168,0.5)" stroke-width="1.5"><path d="M10 4h12l-2 10H12L10 4z"/><path d="M12 14v10M20 14v10M8 24h16"/></svg>
+              <span>餐酒館照片</span>
+            </div>
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:600;color:#f5f0e8;margin-bottom:0.5rem;">入夜餐酒體驗</h3>
+          <p style="font-size:0.875rem;line-height:1.8;color:rgba(232,223,208,0.55);font-weight:300;">
+            精選自然酒、微型酒莊選品，搭配季節性小餐板。讓每一杯都是一段旅程，在武德街這個角落靜靜流淌。
+          </p>
+          <div style="margin-top:1.25rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(155,142,168,0.12);color:#9b8ea8;font-size:0.6875rem;letter-spacing:0.05em;">自然酒</span>
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(155,142,168,0.12);color:#9b8ea8;font-size:0.6875rem;letter-spacing:0.05em;">季節小餐板</span>
+            <span style="padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(155,142,168,0.12);color:#9b8ea8;font-size:0.6875rem;letter-spacing:0.05em;">調酒</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 column feature cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+        <div class="dark-card reveal">
+          <div style="width:48px;height:48px;border-radius:0.75rem;background:rgba(200,149,108,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <h3 style="font-size:1.0625rem;font-weight:600;color:#f5f0e8;margin-bottom:0.5rem;">在地食材</h3>
+          <p style="font-size:0.8125rem;line-height:1.8;color:rgba(232,223,208,0.5);font-weight:300;">精選台南在地農產，與季節共舞，讓每一口都有土地的溫度。</p>
+        </div>
+        <div class="dark-card reveal">
+          <div style="width:48px;height:48px;border-radius:0.75rem;background:rgba(155,142,168,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9b8ea8" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3 style="font-size:1.0625rem;font-weight:600;color:#f5f0e8;margin-bottom:0.5rem;">精品咖啡</h3>
+          <p style="font-size:0.8125rem;line-height:1.8;color:rgba(232,223,208,0.5);font-weight:300;">嚴選精品豆源，手沖與義式雙軌，滿足不同時刻的你。</p>
+        </div>
+        <div class="dark-card reveal">
+          <div style="width:48px;height:48px;border-radius:0.75rem;background:rgba(200,149,108,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 style="font-size:1.0625rem;font-weight:600;color:#f5f0e8;margin-bottom:0.5rem;">用心對待</h3>
+          <p style="font-size:0.8125rem;line-height:1.8;color:rgba(232,223,208,0.5);font-weight:300;">每一位踏入這個角落的人，都是我們認真招待的理由。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section id="space" style="padding:7rem 2rem;background:#0c0b09;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="reveal" style="margin-bottom:4rem;">
+        <div class="eyebrow" style="margin-bottom:0.75rem;">Our Space</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.75rem);font-weight:300;color:#f5f0e8;letter-spacing:-0.02em;">
+          這個空間，為你而設
+        </h2>
+      </div>
+
+      <!-- Mosaic image grid -->
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 220px;gap:1rem;" class="reveal">
+        <div class="img-placeholder" style="grid-row:1/3;border-radius:1.25rem 0.5rem 0.5rem 1.25rem;">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+            <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.3)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+            <span>主廳空間</span>
+          </div>
+        </div>
+        <div class="img-placeholder" style="border-radius:0.5rem 1.25rem 0.5rem 0.5rem;">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.65rem;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.3)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+            <span>吧台區</span>
+          </div>
+        </div>
+        <div class="img-placeholder" style="border-radius:0.5rem 0.5rem 1.25rem 0.5rem;">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.65rem;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.3)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+            <span>戶外座位</span>
+          </div>
+        </div>
+        <div class="img-placeholder" style="border-radius:0.5rem 0.5rem 0.5rem 1.25rem;">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.65rem;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.3)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+            <span>小包廂</span>
+          </div>
+        </div>
+        <div class="img-placeholder" style="border-radius:0.5rem 1.25rem 1.25rem 0.5rem;">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.65rem;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="rgba(200,149,108,0.3)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 20l7-7 5 5 3-3 5 5"/></svg>
+            <span>特調飲品</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Space features -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;">
+        <div class="reveal" style="text-align:center;padding:1.5rem 1rem;">
+          <div class="eyebrow" style="margin-bottom:0.5rem;">Capacity</div>
+          <div style="font-size:1.75rem;font-weight:600;color:#c8956c;">40</div>
+          <div style="font-size:0.8125rem;color:rgba(232,223,208,0.45);">座位數</div>
+        </div>
+        <div class="reveal" style="text-align:center;padding:1.5rem 1rem;">
+          <div class="eyebrow" style="margin-bottom:0.5rem;">Ambience</div>
+          <div style="font-size:1.75rem;font-weight:600;color:#c8956c;">Low-lit</div>
+          <div style="font-size:0.8125rem;color:rgba(232,223,208,0.45);">暖光氛圍</div>
+        </div>
+        <div class="reveal" style="text-align:center;padding:1.5rem 1rem;">
+          <div class="eyebrow" style="margin-bottom:0.5rem;">Music</div>
+          <div style="font-size:1.75rem;font-weight:600;color:#c8956c;">Chill</div>
+          <div style="font-size:0.8125rem;color:rgba(232,223,208,0.45);">背景音樂</div>
+        </div>
+        <div class="reveal" style="text-align:center;padding:1.5rem 1rem;">
+          <div class="eyebrow" style="margin-bottom:0.5rem;">Wifi</div>
+          <div style="font-size:1.75rem;font-weight:600;color:#c8956c;">Free</div>
+          <div style="font-size:0.8125rem;color:rgba(232,223,208,0.45);">免費網路</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="padding:7rem 2rem;background:#080706;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="reveal" style="margin-bottom:4rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Guest Reviews</div>
+          <h2 style="font-size:clamp(2rem,3.5vw,2.75rem);font-weight:300;color:#f5f0e8;letter-spacing:-0.02em;">
+            他們說的<span style="color:#c8956c;font-weight:600;">角落故事</span>
+          </h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="display:flex;">
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+          </div>
+          <span style="font-size:1.5rem;font-weight:700;color:#c8956c;">4.8</span>
+          <span style="font-size:0.8125rem;color:rgba(232,223,208,0.4);">Google Reviews</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+        <div class="review-card reveal">
+          <div style="display:flex;margin-bottom:1rem;">
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+          </div>
+          <p style="font-size:0.9rem;line-height:1.8;color:rgba(232,223,208,0.65);font-weight:300;margin-bottom:1.25rem;">
+            「台南最喜歡的早午餐之一。空間很有質感，食材新鮮，咖啡也很好喝。班尼迪克蛋是來必點的！每次到台南都會來報到。」
+          </p>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(200,149,108,0.15);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:#c8956c;">陳</div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;">陳 &#183; 台南</div>
+              <div style="font-size:0.6875rem;color:rgba(232,223,208,0.35);">Google 評論</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div style="display:flex;margin-bottom:1rem;">
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+          </div>
+          <p style="font-size:0.9rem;line-height:1.8;color:rgba(232,223,208,0.65);font-weight:300;margin-bottom:1.25rem;">
+            「晚上的餐酒氣氛超好，燈光很舒服，選酒也很用心。老闆推薦的自然酒我完全不懂但喝起來很喜歡，下次還想來試試新品。」
+          </p>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(155,142,168,0.15);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:#9b8ea8;">林</div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;">林 &#183; 高雄</div>
+              <div style="font-size:0.6875rem;color:rgba(232,223,208,0.35);">Google 評論</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div style="display:flex;margin-bottom:1rem;">
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon">&#9733;</span>
+            <span class="star-icon" style="color:rgba(200,149,108,0.4);">&#9733;</span>
+          </div>
+          <p style="font-size:0.9rem;line-height:1.8;color:rgba(232,223,208,0.65);font-weight:300;margin-bottom:1.25rem;">
+            「武德街上的隱藏版！空間不大但每個細節都很用心。下午的空白時段坐在那邊工作很舒服，店員也不會催。強烈推薦。」
+          </p>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(200,149,108,0.15);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:#c8956c;">黃</div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;">黃 &#183; 台北</div>
+              <div style="font-size:0.6875rem;color:rgba(232,223,208,0.35);">Google 評論</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IG CTA -->
+      <div class="reveal" style="margin-top:3rem;text-align:center;padding:3rem;background:#141210;border:1px solid rgba(232,223,208,0.06);border-radius:1.5rem;">
+        <div class="eyebrow" style="margin-bottom:0.75rem;">Follow Our Story</div>
+        <h3 style="font-size:1.5rem;font-weight:400;color:#f5f0e8;margin-bottom:1rem;">追蹤 <span style="color:#c8956c;">@cornersquare.tw</span> 看更多角落故事</h3>
+        <a href="https://www.instagram.com/cornersquare.tw/" target="_blank" rel="noopener" class="btn-pill btn-pill-primary" style="font-size:0.8125rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:7rem 2rem;background:#0c0b09;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;">
+      <!-- Left info -->
+      <div class="reveal">
+        <div class="eyebrow" style="margin-bottom:1rem;">Visit & Reserve</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.75rem);font-weight:300;color:#f5f0e8;letter-spacing:-0.02em;line-height:1.2;margin-bottom:2.5rem;">
+          來找我們的<br/><span style="color:#c8956c;font-weight:600;">角落</span>
+        </h2>
+
+        <div style="display:flex;flex-direction:column;gap:1.75rem;">
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:0.75rem;background:#141210;border:1px solid rgba(232,223,208,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;margin-bottom:0.25rem;">地址</div>
+              <div style="font-size:0.875rem;color:rgba(232,223,208,0.5);line-height:1.6;">台南市中西區武德街22號<br/><span style="font-size:0.75rem;letter-spacing:0.05em;">22 Wude St, West Central District, Tainan</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:0.75rem;background:#141210;border:1px solid rgba(232,223,208,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;margin-bottom:0.25rem;">營業時間</div>
+              <div style="font-size:0.875rem;color:rgba(232,223,208,0.5);line-height:1.8;">
+                早午餐 09:00 – 15:00<br/>
+                餐酒館 17:00 – 22:00<br/>
+                <span style="color:rgba(232,223,208,0.35);">週一至週日 全年無休</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:0.75rem;background:#141210;border:1px solid rgba(232,223,208,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;margin-bottom:0.25rem;">電話訂位</div>
+              <div style="font-size:0.875rem;color:rgba(232,223,208,0.5);">請透過 Instagram DM 或來電洽詢</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:0.75rem;background:#141210;border:1px solid rgba(232,223,208,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8956c" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.8125rem;font-weight:500;color:#e8dfd0;margin-bottom:0.25rem;">Instagram</div>
+              <a href="https://www.instagram.com/cornersquare.tw/" target="_blank" rel="noopener" style="font-size:0.875rem;color:#c8956c;text-decoration:none;transition:opacity 0.2s;" onmouseenter="this.style.opacity='0.7'" onmouseleave="this.style.opacity='1'">@cornersquare.tw</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right form -->
+      <div class="dark-card reveal">
+        <div class="eyebrow" style="margin-bottom:1.25rem;">Reserve a Table</div>
+        <h3 style="font-size:1.375rem;font-weight:500;color:#f5f0e8;margin-bottom:2rem;">預約座位</h3>
+        <form id="reserve-form" onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div>
+            <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">姓名 NAME</label>
+            <input type="text" placeholder="你的大名" required
+              style="width:100%;padding:0.75rem 1rem;background:#1a1714;border:none;border-radius:0.625rem;color:#e8dfd0;font-size:0.875rem;outline:none;transition:box-shadow 0.2s;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);"
+              onfocus="this.style.boxShadow='inset 0 0 0 1.5px rgba(200,149,108,0.5)'"
+              onblur="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">聯絡電話 PHONE</label>
+            <input type="tel" placeholder="0912 345 678" required
+              style="width:100%;padding:0.75rem 1rem;background:#1a1714;border:none;border-radius:0.625rem;color:#e8dfd0;font-size:0.875rem;outline:none;transition:box-shadow 0.2s;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);"
+              onfocus="this.style.boxShadow='inset 0 0 0 1.5px rgba(200,149,108,0.5)'"
+              onblur="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div>
+              <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">日期 DATE</label>
+              <input type="date" required
+                style="width:100%;padding:0.75rem 1rem;background:#1a1714;border:none;border-radius:0.625rem;color:#e8dfd0;font-size:0.875rem;outline:none;transition:box-shadow 0.2s;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);color-scheme:dark;"
+                onfocus="this.style.boxShadow='inset 0 0 0 1.5px rgba(200,149,108,0.5)'"
+                onblur="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">人數 GUESTS</label>
+              <select required
+                style="width:100%;padding:0.75rem 1rem;background:#1a1714;border:none;border-radius:0.625rem;color:#e8dfd0;font-size:0.875rem;outline:none;transition:box-shadow 0.2s;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);"
+                onfocus="this.style.boxShadow='inset 0 0 0 1.5px rgba(200,149,108,0.5)'"
+                onblur="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'">
+                <option value="" disabled selected>選擇</option>
+                <option value="1">1 位</option>
+                <option value="2">2 位</option>
+                <option value="3">3 位</option>
+                <option value="4">4 位</option>
+                <option value="5">5 位</option>
+                <option value="6+">6 位以上</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">時段 TIME</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <label style="display:flex;align-items:center;gap:0.625rem;padding:0.75rem 1rem;background:#1a1714;border-radius:0.625rem;cursor:none;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);transition:box-shadow 0.2s;" onmouseenter="this.style.boxShadow='inset 0 0 0 1px rgba(200,149,108,0.3)'" onmouseleave="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'">
+                <input type="radio" name="time" value="brunch" style="accent-color:#c8956c;" />
+                <span style="font-size:0.8125rem;color:rgba(232,223,208,0.7);">早午餐</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:0.625rem;padding:0.75rem 1rem;background:#1a1714;border-radius:0.625rem;cursor:none;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);transition:box-shadow 0.2s;" onmouseenter="this.style.boxShadow='inset 0 0 0 1px rgba(200,149,108,0.3)'" onmouseleave="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'">
+                <input type="radio" name="time" value="wine" style="accent-color:#c8956c;" />
+                <span style="font-size:0.8125rem;color:rgba(232,223,208,0.7);">餐酒館</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.75rem;color:rgba(232,223,208,0.5);margin-bottom:0.5rem;letter-spacing:0.05em;">備註 NOTE</label>
+            <textarea placeholder="特殊需求、過敏資訊..." rows="3"
+              style="width:100%;padding:0.75rem 1rem;background:#1a1714;border:none;border-radius:0.625rem;color:#e8dfd0;font-size:0.875rem;outline:none;transition:box-shadow 0.2s;font-family:inherit;resize:none;box-shadow:inset 0 0 0 1px rgba(232,223,208,0.1);"
+              onfocus="this.style.boxShadow='inset 0 0 0 1.5px rgba(200,149,108,0.5)'"
+              onblur="this.style.boxShadow='inset 0 0 0 1px rgba(232,223,208,0.1)'"></textarea>
+          </div>
+          <button type="submit" class="btn-pill btn-pill-primary" style="width:100%;justify-content:center;font-size:0.875rem;">
+            送出預約申請
+          </button>
+        </form>
+        <div id="form-success" style="display:none;padding:2rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:1rem;">&#10003;</div>
+          <h4 style="font-size:1.125rem;font-weight:500;color:#f5f0e8;margin-bottom:0.5rem;">預約申請已送出</h4>
+          <p style="font-size:0.875rem;color:rgba(232,223,208,0.5);">我們將在24小時內透過電話或IG確認您的預約。</p>
+        </div>
+        <p style="font-size:0.75rem;color:rgba(232,223,208,0.25);margin-top:1rem;text-align:center;">亦可透過 Instagram @cornersquare.tw 私訊預約</p>
+      </div>
+    </div>
+
+    <!-- Map placeholder -->
+    <div style="max-width:1200px;margin:4rem auto 0;">
+      <div class="reveal">
+        <div class="img-placeholder" style="height:280px;border-radius:1.25rem;flex-direction:column;gap:0.75rem;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(200,149,108,0.35)" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>台南市中西區武德街22號</span>
+          <a href="https://maps.google.com/?q=台南市中西區武德街22號" target="_blank" rel="noopener"
+            style="padding:0.5rem 1.25rem;border-radius:9999px;background:rgba(200,149,108,0.15);color:#c8956c;font-size:0.75rem;letter-spacing:0.05em;text-decoration:none;margin-top:0.5rem;display:inline-block;transition:background 0.2s;"
+            onmouseenter="this.style.background='rgba(200,149,108,0.25)'"
+            onmouseleave="this.style.background='rgba(200,149,108,0.15)'">
+            開啟 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:3rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(232,223,208,0.06);">
+        <div>
+          <div style="font-size:1.125rem;font-weight:600;letter-spacing:0.05em;color:#e8dfd0;margin-bottom:0.25rem;">Corner Square</div>
+          <div class="eyebrow" style="font-size:0.55rem;">咫尺角落 · 台南中西區</div>
+        </div>
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+          <a href="#about" style="font-size:0.8125rem;color:rgba(232,223,208,0.45);text-decoration:none;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.45)'">品牌故事</a>
+          <a href="#menu" style="font-size:0.8125rem;color:rgba(232,223,208,0.45);text-decoration:none;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.45)'">菜單</a>
+          <a href="#space" style="font-size:0.8125rem;color:rgba(232,223,208,0.45);text-decoration:none;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.45)'">空間</a>
+          <a href="#contact" style="font-size:0.8125rem;color:rgba(232,223,208,0.45);text-decoration:none;transition:color 0.2s;" onmouseenter="this.style.color='#e8dfd0'" onmouseleave="this.style.color='rgba(232,223,208,0.45)'">訂位</a>
+          <a href="https://www.instagram.com/cornersquare.tw/" target="_blank" rel="noopener" style="font-size:0.8125rem;color:#c8956c;text-decoration:none;transition:opacity 0.2s;" onmouseenter="this.style.opacity='0.7'" onmouseleave="this.style.opacity='1'">Instagram</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <p style="font-size:0.75rem;color:rgba(232,223,208,0.25);">
+          &copy; 2025 Corner Square 咫尺角落. All rights reserved.
+        </p>
+        <p style="font-size:0.75rem;color:rgba(232,223,208,0.2);">
+          台南市中西區武德街22號
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr !important; }
+      #hero-right { display: none !important; }
+      #nav-links { display: none !important; }
+      #menu-open { display: flex !important; }
+      #about .reveal:first-child { display: none; }
+      #about > div { grid-template-columns: 1fr !important; gap: 3rem !important; }
+      #contact > div:first-of-type { grid-template-columns: 1fr !important; gap: 3rem !important; }
+      #stats > div > div { grid-template-columns: repeat(2,1fr) !important; }
+      #menu > div > div:nth-of-type(2) { grid-template-columns: 1fr !important; }
+      #menu > div > div:nth-of-type(3) { grid-template-columns: 1fr !important; }
+      #reviews > div > div:nth-of-type(2) { grid-template-columns: 1fr !important; }
+      #space > div > div:nth-of-type(2) { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+      #space > div > div:nth-of-type(2) > div:first-child { grid-row: auto !important; }
+      #space > div > div:nth-of-type(3) { grid-template-columns: repeat(2,1fr) !important; }
+      section { padding: 4rem 1.25rem !important; }
+      #hero > div { padding: 6rem 1.5rem 3rem !important; }
+    }
+    @media (max-width: 480px) {
+      #stats > div > div { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+
+  <script>
+    // ---- Custom Cursor ----
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, input, select, textarea, label').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // ---- Scroll progress ----
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollTop / docHeight;
+      progress.style.transform = 'scaleX(' + pct + ')';
+    });
+
+    // ---- Navbar scroll ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // ---- Mobile menu ----
+    document.getElementById('menu-open').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('open');
+    });
+    document.getElementById('menu-close').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+      });
+    });
+
+    // ---- GSAP Animations ----
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance
+    const tl = gsap.timeline({ delay: 0.1 });
+    tl.to('#hero-eyebrow', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' })
+      .to('#hero-h1', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, '-=0.4')
+      .to('#hero-en', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.5')
+      .to('#hero-desc', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.4')
+      .to('#hero-cta', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.4')
+      .to('#hero-badge', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.3')
+      .to('#hero-right', { opacity: 1, x: 0, duration: 1, ease: 'power2.out' }, '-=0.8');
+
+    // ScrollTrigger reveals
+    gsap.utils.toArray('.reveal').forEach((el, i) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+          delay: (i % 3) * 0.1,
+        }
+      );
+    });
+
+    // Stats counter animation
+    const statEl = document.getElementById('stat-1');
+    ScrollTrigger.create({
+      trigger: statEl,
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.fromTo(statEl, { textContent: '0.0' }, {
+          textContent: '4.8',
+          duration: 1.5,
+          ease: 'power2.out',
+          snap: { textContent: 0.1 },
+          onUpdate: function() {
+            statEl.textContent = parseFloat(statEl.textContent).toFixed(1);
+          }
+        });
+      },
+      once: true,
+    });
+
+    // Magnetic buttons
+    document.querySelectorAll('.magnetic-wrap').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(btn, { x: x * 0.25, y: y * 0.25, duration: 0.4, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+      });
+    });
+
+    // Parallax hero
+    gsap.to('#hero-right', {
+      y: -80,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      }
+    });
+
+    // ---- Form submit ----
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('reserve-form');
+      const success = document.getElementById('form-success');
+      gsap.to(form, { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in', onComplete: () => {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        gsap.fromTo(success, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+      }});
+    }
+  </script>
+</body>
+</html>
